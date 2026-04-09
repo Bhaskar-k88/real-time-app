@@ -1,48 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>LiveCollab Editor</title>
-</head>
-<body>
-
-  <h2>Live Collaboration Editor</h2>
-
-  <input id="roomInput" placeholder="Enter Room ID" />
-  <button onclick="joinRoom()">Join Room</button>
-
-  <br><br>
-
-  <textarea id="editor" rows="10" cols="50" placeholder="Start typing..."></textarea>
-
-  <!-- ✅ Load socket FIRST -->
-  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
-
-  <script>
-    const socket = io("http://localhost:5000");
-    const editor = document.getElementById("editor");
-    let currentRoom = "";
-
-    function joinRoom() {
-      const roomId = document.getElementById("roomInput").value;
-      currentRoom = roomId;
-      socket.emit("join_room", roomId);
-    }
-
-    // 🔹 send changes
-    editor.addEventListener("input", () => {
-      if (currentRoom) {
-        socket.emit("send_changes", {
-          roomId: currentRoom,
-          content: editor.value,
-        });
-      }
-    });
-
-    // 🔹 receive changes
-    socket.on("receive_changes", (data) => {
-      editor.value = data;
-    });
-  </script>
-
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
