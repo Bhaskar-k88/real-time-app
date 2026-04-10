@@ -12,17 +12,26 @@ const io = new Server(server, {
   cors: {
     origin: "*",
   },
+  transports: ["websocket"], // 👈 optional
 });
 
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
 
+  // receive message
   socket.on("send_message", (data) => {
-    io.emit("receive_message", data); // broadcast to all
+    console.log(data);
+    io.emit("receive_message", data); // send to all users
+  });
+
+    // JOIN ROOM
+  socket.on("join_room", (room) => {
+    socket.join(room);
+    console.log(`User joined room: ${room}`);
   });
 
   socket.on("disconnect", () => {
-    console.log("User disconnected");
+    console.log("User disconnected:", socket.id);
   });
 });
 
